@@ -1,0 +1,16 @@
+﻿target/
+.mvn/apache-maven-*/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven runtime downloaded by this sample wrapper
+.mvn/apache-maven-*/
+.mvn/apache-maven-*.zip

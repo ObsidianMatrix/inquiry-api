@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Spring Boot の親設定です。
+        依存ライブラリのバージョン管理を Spring Boot に任せます。
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>inquiry-api</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>inquiry-api</name>
+    <description>Java learning sample: REST API with Excel as a simple data store</description>
+
+    <properties>
+        <!-- 教材では Java 21 を使います。 -->
+        <java.version>21</java.version>
+
+        <!-- Java ソースの文字コードです。日本語コメントを安全に扱うため UTF-8 にします。 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Excel の読み書きに使う Apache POI のバージョンです。 -->
+        <poi.version>5.4.1</poi.version>
+    </properties>
+
+    <dependencies>
+        <!-- REST API を作るための依存関係です。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 入力チェックをするための依存関係です。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Excel の .xlsx ファイルを読み書きするための依存関係です。 -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+
+        <!-- テストを書くための依存関係です。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Spring Boot アプリとして起動・パッケージできるようにするプラグインです。 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
